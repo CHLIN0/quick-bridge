@@ -1,0 +1,20 @@
+{
+  "name": "quick-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local text-only ACP bridge for Amazon Quick Desktop on macOS",
+  "type": "module",
+  "license": "MIT",
+  "os": ["darwin"],
+  "engines": {"node": ">=22"},
+  "bin": {"quick-bridge": "macos/plus.mjs"},
+  "scripts": {
+    "start": "node macos/plus.mjs",
+    "doctor": "node macos/plus.mjs --doctor",
+    "test": "node --test macos/plus.test.mjs && swiftc -typecheck macos/desktop.swift",
+    "test:live": "node macos/live.mjs"
+  },
+  "dependencies": {
+    "@zed-industries/agent-client-protocol": "0.4.5"
+  }
+}
